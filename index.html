@@ -1420,20 +1420,45 @@
                     </div>
                 </div> 
                 <div class="contact-form">
-                    <br>
-                    <h4>Send Me A Message</h4>
-                    <form action="https://formspree.io/f/xandwoal" method="post" id="contactForm">
-                        <div class="form-group">
-                            <input type="text" name="Name" class="form-control" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="Email" id="email" class="form-control" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="Message" class="form-control" placeholder="Your Message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
+
+    <h4>Send Me A Message</h4>
+
+    <form id="contactForm"
+          action="https://formspree.io/f/xandwoal"
+          method="POST">
+
+        <div class="form-group">
+            <input type="text"
+                   name="Name"
+                   class="form-control"
+                   placeholder="Your Name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <input type="email"
+                   name="Email"
+                   class="form-control"
+                   placeholder="Your Email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <textarea name="Message"
+                      class="form-control"
+                      placeholder="Your Message"
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="status"></p>
+
+</div>
                 </div>
             </div>
         </div>
@@ -1452,128 +1477,197 @@
         </div>
     </footer>
 
-    <script>
-        // Navigation toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        const header = document.querySelector('header');
-        
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.innerHTML = navLinks.classList.contains('active') ? 
-                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-        });
-        
-        // Close mobile nav when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-                }
-            });
-        });
-        
-        // Animate skill bars when they come into view
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const skillBars = entry.target.querySelectorAll('.skill-progress');
-                    skillBars.forEach(bar => {
-                        bar.style.width = bar.dataset.width;
-                    });
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        const skillsSection = document.querySelector('.skills');
-        if (skillsSection) {
-            skillsSection.querySelectorAll('.skill-progress').forEach(bar => {
-                bar.dataset.width = bar.style.width;
-                bar.style.width = '0';
-            });
-            observer.observe(skillsSection);
+    // =========================
+// Navigation Toggle
+// =========================
+const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+if (hamburger) {
+    hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+
+        hamburger.innerHTML = navLinks.classList.contains("active")
+            ? '<i class="fas fa-times"></i>'
+            : '<i class="fas fa-bars"></i>';
+    });
+}
+
+// =========================
+// Close Mobile Menu
+// =========================
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+
+        if (hamburger) {
+            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
         }
-        
-        // Add scroll event listener for parallax effect
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            const hero = document.querySelector('.hero');
-            if (hero) {
-                hero.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+
+    });
+
+});
+
+// =========================
+// Skills Animation
+// =========================
+const skillsSection = document.querySelector(".skills");
+
+if (skillsSection) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.querySelectorAll(".skill-progress").forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+
             }
-            
-            // Parallax effect for elements
-            const profileImg = document.querySelector('.profile-img');
-            const heroText = document.querySelector('.hero-text');
-            
-            if (profileImg && heroText && window.innerWidth > 992) {
-                profileImg.style.transform = `translateY(${scrollY * 0.1}px)`;
-                heroText.style.transform = `translateY(${scrollY * 0.05}px)`;
-            }
+
         });
 
-        // Add animation for floating icons on mouse move
-        document.addEventListener('mousemove', (e) => {
-            const floatingIcons = document.querySelectorAll('.floating-icon');
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
-            
-            floatingIcons.forEach((icon, index) => {
-                const speed = 0.01 + (index * 0.005);
-                const xOffset = (x - 0.5) * speed * 100;
-                const yOffset = (y - 0.5) * speed * 100;
-                
-                icon.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
-            });
-        });
-        
-        // Function to show certificate in modal
-        function showCertificate(company) {
-            const modal = document.getElementById('certificateModal');
-            const title = document.getElementById('modalTitle');
-            const desc = document.getElementById('modalDesc');
-            const image = document.getElementById('certificateImage');
-            
-            // Set content based on company
-            title.textContent = `${company} Certificate`;
-            desc.textContent = `Certificate of completion for ${company} internship program`;
-            
-            // Set different placeholder images based on company
-            if (company === 'AMER SOCIETY') {
-                image.src = 'https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80';
-            } else if (company === 'AWS Internship') {
-                image.src = 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80';
-            } else if (company === 'EDUBOT') {
-                image.src = 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80';
-            } else {
-                image.src = 'https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80';
-            }
-            
-            // Show the modal
-            modal.style.display = 'flex';
-        }
-        
-        // Function to close modal
-        function closeModal() {
-            document.getElementById('certificateModal').style.display = 'none';
-        }
-        
-        // Close modal when clicking outside of it
-        window.onclick = function(event) {
-            const modal = document.getElementById('certificateModal');
-            if (event.target === modal) {
-                closeModal();
-            }
-        };
-        
-        // Close modal with Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
-    </script>
+    }, {
+        threshold: 0.5
+    });
+
+    skillsSection.querySelectorAll(".skill-progress").forEach(bar => {
+
+        bar.dataset.width = bar.style.width;
+
+        bar.style.width = "0";
+
+    });
+
+    observer.observe(skillsSection);
+
+}
+
+// =========================
+// Scroll Effects
+// =========================
+window.addEventListener("scroll", () => {
+
+    const hero = document.querySelector(".hero");
+
+    if (hero) {
+        hero.style.backgroundPosition = `center ${window.scrollY * 0.5}px`;
+    }
+
+    const profileImg = document.querySelector(".profile-img");
+    const heroText = document.querySelector(".hero-text");
+
+    if (profileImg && heroText && window.innerWidth > 992) {
+
+        profileImg.style.transform =
+            `translateY(${window.scrollY * 0.1}px)`;
+
+        heroText.style.transform =
+            `translateY(${window.scrollY * 0.05}px)`;
+
+    }
+
+});
+
+// =========================
+// Floating Icons
+// =========================
+document.addEventListener("mousemove", e => {
+
+    const icons = document.querySelectorAll(".floating-icon");
+
+    const x = e.clientX / window.innerWidth;
+
+    const y = e.clientY / window.innerHeight;
+
+    icons.forEach((icon, index) => {
+
+        const speed = 0.01 + index * 0.005;
+
+        icon.style.transform =
+            `translate(${(x - 0.5) * speed * 100}px,
+                       ${(y - 0.5) * speed * 100}px)`;
+
+    });
+
+});
+
+// =========================
+// Certificate Modal
+// =========================
+function showCertificate(company) {
+
+    const modal = document.getElementById("certificateModal");
+
+    const title = document.getElementById("modalTitle");
+
+    const desc = document.getElementById("modalDesc");
+
+    const image = document.getElementById("certificateImage");
+
+    title.textContent = `${company} Certificate`;
+
+    desc.textContent =
+        `Certificate of completion for ${company} internship program`;
+
+    switch (company) {
+
+        case "AMER SOCIETY":
+            image.src =
+                "https://images.unsplash.com/photo-1589998059171-988d887df646";
+            break;
+
+        case "AWS Internship":
+            image.src =
+                "https://images.unsplash.com/photo-1501504905252-473c47e087f8";
+            break;
+
+        case "EDUBOT":
+            image.src =
+                "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4";
+            break;
+
+        default:
+            image.src =
+                "https://images.unsplash.com/photo-1576086213369-97a306d36557";
+
+    }
+
+    modal.style.display = "flex";
+
+}
+
+function closeModal() {
+
+    document.getElementById("certificateModal").style.display = "none";
+
+}
+
+window.addEventListener("click", e => {
+
+    const modal = document.getElementById("certificateModal");
+
+    if (e.target === modal) {
+
+        closeModal();
+
+    }
+
+});
+
+document.addEventListener("keydown", e => {
+
+    if (e.key === "Escape") {
+
+        closeModal();
+
+    }
+
+});
 </body>
 </html>
 
